@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CENTER_NUMBERS, FRAME_NUMBERS, calculateNumberStats, drawMetrics, getSequences } from './statistics'
+import { CENTER_NUMBERS, FRAME_NUMBERS, calculateNumberStats, drawMetrics, getSequences, daysSinceDraw } from './statistics'
 import type { Draw } from './types'
 
 describe('estatísticas da Lotofácil', () => {
@@ -28,5 +28,10 @@ describe('estatísticas da Lotofácil', () => {
     const stats = calculateNumberStats(draws)
     expect(stats[0]).toMatchObject({ frequency: 1, delay: 2 })
     expect(stats[2]).toMatchObject({ frequency: 3, delay: 0 })
+  })
+
+  it('conta os dias desde o último sorteio', () => {
+    expect(daysSinceDraw('11/10/2026', new Date(2026, 9, 11, 23))).toBe(0)
+    expect(daysSinceDraw('11/10/2026', new Date(2026, 11, 28, 1))).toBe(78)
   })
 })

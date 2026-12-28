@@ -26,7 +26,7 @@ export function GameRow({ game, index, hits }: { game: GeneratedGame; index: num
           </span>
         ) : (
           <strong className={`hit-count hit-count--${hits >= 11 ? 'good' : 'neutral'}`}>
-            <CheckCircle size={16} weight="fill" /> {hits} acertos
+            <CheckCircle size={16} weight="fill" /> {hits} {hits === 1 ? 'acerto' : 'acertos'}
           </strong>
         )}
         <button className="copy-button" type="button" onClick={() => void copyGame()}

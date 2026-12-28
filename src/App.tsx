@@ -1,6 +1,7 @@
 import { ChartBar, ClockCounterClockwise, DotsThree, Flask, GridFour, Sparkle, X } from '@phosphor-icons/react'
 import { useState } from 'react'
 import type { WindowSize } from './components/WindowControl'
+import { StaleNotice } from './components/StaleNotice'
 import { PullToRefresh } from './components/PullToRefresh'
 import { useData } from './hooks/useData'
 import { Backtest } from './pages/Backtest'
@@ -42,6 +43,7 @@ function App() {
       </header>
 
       <main className="main-content">
+        <StaleNotice metadata={data.metadata} />
         {page === 'dashboard' && <Dashboard draws={data.draws} metadata={data.metadata} windowSize={windowSize} setWindowSize={setWindowSize} />}
         {page === 'numbers' && <Numbers draws={data.draws} windowSize={windowSize} setWindowSize={setWindowSize} />}
         {page === 'generator' && <Generator draws={data.draws} />}
